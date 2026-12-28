@@ -1,0 +1,85 @@
+---
+//Project js file style of storage
+import ProjectCard from "./ProjectCard.astro";
+import { projects } from "../data/projects.js";
+---
+
+<section id="work" class="work-section">
+  <div class="work-heading">
+    <p class="section-label">01 / SELECTED WORK</p>
+    <h2>Some things I've created <span>along the way.</span></h2>
+    <p>Selected website projects showcasing my approach to design, usability, and digital experiences.</p>
+  </div>
+
+  <div class="project-grid">
+  {projects.map((project) => (
+    <ProjectCard {...project} />
+  ))}
+</div>
+
+</section>
+
+
+<style>
+
+.work-section {
+  padding: 120px 10% 100px;
+  background: #f7f5ef;
+}
+
+.work-heading {
+  max-width: 650px;
+  margin-bottom: 55px;
+}
+
+.section-label {
+  color: #a27c4f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.work-heading h2 {
+  font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.12;
+    letter-spacing: -2.5px;
+    font-weight: 500;
+    margin: 25px 0 55px;
+}
+
+.work-heading h2 span {
+    color: #a27c4f;
+  }
+
+.work-heading > p:last-child {
+  color: #77766f;
+  line-height: 1.7;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .work-section {
+    padding: 75px 6%;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 540px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+</style>

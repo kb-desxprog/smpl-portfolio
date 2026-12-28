@@ -1,0 +1,150 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+
+// Generate a page for every project
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+// Receive the project information
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<Layout
+  title={`${project.data.name} | Kim Blancaflor`}
+  description={project.data.description}
+>
+  <article class="case-study">
+    <a href="/#work" class="back-link">← Back to Selected Work</a>
+
+    <header class="case-study-header">
+      <span class="project-category">
+        {project.data.number} / {project.data.category}
+      </span>
+
+      <h1>{project.data.name}</h1>
+
+      <p>{project.data.description}</p>
+    </header>
+
+    <div class="case-study-image">
+      <img
+        src={project.data.image}
+        alt={project.data.alt}
+      />
+    </div>
+
+    <div class="case-study-content">
+      <Content />
+    </div>
+
+    <div class="project-visit">
+      <a href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">
+        Visit Live Website ↗
+      </a>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .case-study {
+    width: min(1100px, 90%);
+    margin: 80px auto;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 55px;
+    color: #777;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .back-link:hover {
+    color: #222;
+  }
+
+  .case-study-header {
+    max-width: 800px;
+    margin-bottom: 50px;
+  }
+
+  .project-category {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #987b52;
+  }
+
+  .case-study-header h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    margin: 18px 0;
+    line-height: 1.05;
+  }
+
+  .case-study-header p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #777;
+  }
+
+  .case-study-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  .case-study-content {
+    max-width: 760px;
+    margin: 80px auto;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .case-study-content :global(h2) {
+    margin-top: 45px;
+    margin-bottom: 15px;
+    font-size: 28px;
+  }
+
+  .case-study-content :global(p),
+  .case-study-content :global(li) {
+    color: #666;
+  }
+
+  .project-visit {
+    text-align: center;
+    margin: 60px 0;
+  }
+
+  .project-visit a {
+    display: inline-block;
+    padding: 16px 28px;
+    background: #242424;
+    color: white;
+    border-radius: 50px;
+    text-decoration: none;
+  }
+
+  @media (max-width: 768px) {
+    .case-study {
+      margin: 50px auto;
+    }
+
+    .back-link {
+      margin-bottom: 35px;
+    }
+
+    .case-study-content {
+      margin: 50px auto;
+    }
+  }
+</style>

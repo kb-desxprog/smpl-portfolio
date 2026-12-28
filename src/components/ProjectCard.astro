@@ -1,0 +1,78 @@
+---
+const { number, slug, name, category, description, image, alt, url } = Astro.props;
+---
+
+<a href={`/work/${slug}/`} class="project-card">
+  <div class="project-image">
+    <img src={image} alt={alt} loading="lazy" />
+  </div>
+
+  <div class="project-info">
+    <div class="project-meta">
+      <span>{number}</span>
+      <span>{category}</span>
+    </div>
+
+    <h3>{name}</h3>
+    <p>{description}</p>
+  </div>
+</a>
+
+<style>
+  .project-card {
+    display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+  }
+
+  .project-image {
+  overflow: hidden;
+  background: #e9e5dc;
+  aspect-ratio: 16 / 10;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+/* Title hover effect */
+.project-card h3 {
+  transition: color 0.3s ease;
+}
+
+.project-card:hover h3 {
+  color: #a4774f;
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.04);
+}
+
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  color: #99958c;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.project-info h3 {
+  font-size: 25px;
+  margin: 12px 0 8px;
+}
+
+.project-info p {
+  color: #77766f;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 480px;
+}
+</style>

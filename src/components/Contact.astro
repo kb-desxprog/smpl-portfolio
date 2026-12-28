@@ -1,0 +1,142 @@
+
+<section id="contact" class="contact-section">
+  <div class="contact-content">
+    <p class="section-label">04 / GET IN TOUCH</p>
+
+    <h2>
+      Have a project in mind?
+      <span>Let's make it happen.</span>
+    </h2>
+
+    <p class="contact-description">
+      I'm always open to discussing new projects, creative ideas,
+      and opportunities to collaborate.
+    </p>
+
+    <a
+      class="contact-button"
+      href="mailto:YOUR_EMAIL_ADDRESS?subject=Project%20Inquiry&body=Hi%20Kim,%0A%0AI'd%20like%20to%20discuss%20a%20potential%20project."
+    >
+      Let's Talk <span>↗</span>
+    </a>
+  </div>
+
+  <footer class="contact-footer">
+    <p>© {new Date().getFullYear()} Kim Blancaflor. All rights reserved.</p>
+
+    <div class="social-links">
+      <a href="YOUR_BEHANCE_URL" target="_blank" rel="noopener noreferrer">Behance</a>
+      <a href="YOUR_GITHUB_URL" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="YOUR_FIVERR_URL" target="_blank" rel="noopener noreferrer">Fiverr</a>
+      <a href="YOUR_UPWORK_URL" target="_blank" rel="noopener noreferrer">Upwork</a>
+    </div>
+  </footer>
+</section>
+
+<style>
+  .contact-section {
+    padding: 110px 8% 30px;
+    background: #252522;
+    color: #f7f5ef;
+  }
+
+  .contact-content {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 50px 0 110px;
+  }
+
+  .section-label {
+    color: #c5a77b;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+  }
+
+  h2 {
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin: 0;
+  }
+
+  h2 span {
+    display: block;
+    color: #c5a77b;
+  }
+
+  .contact-description {
+    max-width: 520px;
+    margin: 25px auto 35px;
+    color: #c5c5bd;
+    line-height: 1.8;
+    font-size: 16px;
+  }
+
+  .contact-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 28px;
+    background: #c5a77b;
+    color: #252522;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+
+  .contact-button:hover {
+    background: #dfc49c;
+    transform: translateY(-3px);
+  }
+
+  .contact-footer {
+    border-top: 1px solid #454540;
+    padding: 25px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: #aaa99f;
+    font-size: 12px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  .social-links a {
+    color: #d7d5cc;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .social-links a:hover {
+    color: #c5a77b;
+  }
+
+  @media (max-width: 600px) {
+    .contact-section {
+      padding: 70px 6% 20px;
+    }
+
+    .contact-content {
+      padding: 35px 0 75px;
+    }
+
+    .contact-footer {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .social-links {
+      justify-content: center;
+      gap: 16px;
+    }
+  }
+</style>

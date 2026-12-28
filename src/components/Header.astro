@@ -1,0 +1,84 @@
+
+<header class="site-header">
+  <a href="/" class="logo">KIM<span>.</span></a>
+
+  <nav aria-label="Main navigation">
+  <a href="/">Home</a>
+  <a href="/work">Work</a>
+  <a href="/about">About</a>
+  <a href="/experience">Experience</a>
+  <a href="/contact">Contact</a>
+
+</nav>
+
+  <a href="mailto:hello@example.com" class="header-cta">
+    Let's Talk ↗
+  </a>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 7%;
+    border-bottom: 1px solid #e8e6e1;
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Keeps the header above other page elements */
+    background-color: #ffffff; /* Prevents content from showing through */
+  }
+
+  .logo {
+    color: #171717;
+    font-size: 25px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -1.5px;
+  }
+
+  .logo span {
+    color: #b18a58;
+  }
+
+  nav {
+    display: flex;
+    gap: 36px;
+  }
+
+  nav a,
+  .header-cta {
+    color: #333;
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  .header-cta:hover {
+    color: #b18a58;
+  }
+
+  .header-cta {
+    border: 1px solid #d8d4cc;
+    border-radius: 30px;
+    padding: 11px 20px;
+  }
+
+  @media (max-width: 600px) {
+    .site-header {
+      padding: 20px 5%;
+    }
+
+    nav {
+      gap: 14px;
+    }
+
+    nav a {
+      font-size: 12px;
+    }
+
+    .header-cta {
+      display: none;
+    }
+  }
+</style>
