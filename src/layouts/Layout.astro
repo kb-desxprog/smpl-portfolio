@@ -24,6 +24,28 @@ const { title, description } = Astro.props;
   <meta name="description" content={description} />
 
   <meta name="robots" content="index, follow" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kim Blancaflor",
+    "jobTitle": "Senior Website & Brand Designer",
+    "url": "https://smpl-portfolio.pages.dev",
+    "sameAs": [
+      "https://www.behance.net/kimblancaflor",
+      "https://www.linkedin.com/in/kimblancaflor/"
+    ],
+    "knowsAbout": [
+      "Website Design",
+      "Brand Identity",
+      "UI/UX Design",
+      "Duda",
+      "Astro"
+    ]
+  }
+  </script>
 
   <!-- Open Graph: social media sharing -->
   <meta property="og:type" content="website" />
