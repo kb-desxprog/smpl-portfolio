@@ -1,0 +1,27 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Contact from "../components/Contact.astro";
+import ContactForm from "../components/ContactForm.astro";
+---
+
+<Layout
+  title="Contact | Kim Blancaflor"
+  description="Message me and lets start growing your business."
+>
+
+<ContactForm />
+<Contact />
+
+</Layout>
+
+<style>
+  .contact-page {
+    max-width: 1100px;
+    margin: 100px auto;
+    padding: 0 24px;
+  }
+
+  h1 {
+    font-size: 48px;
+  }
+</style>

@@ -6,6 +6,7 @@ import Works from "../components/Works.astro";
 import About from "../components/About.astro";
 import FAQ from "../components/FAQ.astro";
 import Experience from "../components/Experience.astro";
+import Counter from "../components/react/Counter.jsx";
 ---
 
 <Layout
@@ -15,6 +16,7 @@ description="Portfolio of a Senior Website and Brand Designer specializing in Du
 <Hero />
 <section class="services">
   <h2>What I Do</h2>
+<Counter client:load />
 
   <div class="services-grid">
     <ServiceCard

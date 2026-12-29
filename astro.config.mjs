@@ -3,8 +3,10 @@ import { defineConfig } from 'astro/config';
 
 import sitemap from "@astrojs/sitemap";
 
+import react from "@astrojs/react";
+
 // https://astro.build/config
 export default defineConfig({
-  site: "https://yourdomain.com",
-  integrations: [sitemap()],
+  site: "https://smpl-portfolio.pages.dev",
+  integrations: [sitemap(), react()],
 });
