@@ -1,8 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from "../components/Hero.astro";
+import ServiceCard from "../components/ServiceCard.astro";
 import Works from "../components/Works.astro";
 import About from "../components/About.astro";
+import FAQ from "../components/FAQ.astro";
 import Experience from "../components/Experience.astro";
 ---
 
@@ -11,8 +13,51 @@ title="Kim Blancaflor | Senior Website & Brand Designer"
 description="Portfolio of a Senior Website and Brand Designer specializing in Duda, responsive websites, UI/UX, and brand identity.">
 
 <Hero />
+<section class="services">
+  <h2>What I Do</h2>
+
+  <div class="services-grid">
+    <ServiceCard
+      number="01"
+      title="Website Design"
+      description="Modern, responsive websites designed for growing businesses."
+    />
+
+    <ServiceCard
+      number="02"
+      title="Website Redesign"
+      description="Refreshing existing websites with better layouts and user experiences."
+    />
+
+    <ServiceCard
+      number="03"
+      title="Brand Identity"
+      description="Building consistent visual identities for businesses and brands."
+    />
+  </div>
+</section>
+
 <Works />
 <About />
+<FAQ />
 <Experience />
 
 </Layout>
+
+<style>
+    .services {
+  padding: 120px 10% 100px;
+  background: #dfdcd3;
+}
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

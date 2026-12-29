@@ -1,0 +1,89 @@
+---
+const faqs = [
+  {
+    question: "What platforms do you work with?",
+    answer: "I work with Duda, WordPress, Brizy, Wix, and other website platforms."
+  },
+  {
+    question: "Do you create responsive websites?",
+    answer: "Yes. I design and build websites that adapt to desktop, tablet, and mobile screens."
+  },
+  {
+    question: "Do you offer website maintenance?",
+    answer: "Yes. Website maintenance can be arranged separately depending on the project requirements."
+  }
+];
+---
+
+<section class="faq">
+  <h2>Frequently Asked Questions</h2>
+
+  {faqs.map((faq, index) => (
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        <span>{faq.question}</span>
+        <span class="faq-icon">+</span>
+      </button>
+
+      <div class="faq-answer" hidden>
+        <p>{faq.answer}</p>
+      </div>
+    </div>
+  ))}
+</section>
+
+<script>
+  const faqButtons = document.querySelectorAll<HTMLButtonElement>(
+    ".faq-question"
+  );
+
+  faqButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const answer = button.nextElementSibling as HTMLElement;
+      const isExpanded = button.getAttribute("aria-expanded") === "true";
+
+      button.setAttribute("aria-expanded", String(!isExpanded));
+      answer.hidden = isExpanded;
+
+      const icon = button.querySelector(".faq-icon");
+      if (icon) {
+        icon.textContent = isExpanded ? "+" : "−";
+      }
+    });
+  });
+</script>
+
+<style>
+  .faq {
+    padding: 120px 10% 100px;
+  background: #dfdcd3;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid #dedbd5;
+  }
+
+  .faq-question {
+    width: 100%;
+    padding: 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .faq-icon {
+    font-size: 22px;
+  }
+
+  .faq-answer {
+    padding: 0 0 20px;
+    color: #666;
+    line-height: 1.7;
+  }
+</style>

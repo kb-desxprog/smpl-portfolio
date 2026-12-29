@@ -1,0 +1,58 @@
+---
+interface Props {
+  number: string;
+  title: string;
+  description: string;
+}
+
+const { number, title, description } = Astro.props;
+---
+
+<article class="service-card">
+  <div class="service-card__header">
+    <span class="service-number">{number}</span>
+    <span class="service-label">SERVICE</span>
+  </div>
+
+  <div class="service-card__content">
+    <h3>{title}</h3>
+    <p>{description}</p>
+  </div>
+</article>
+
+<style>
+  .service-card {
+    padding: 28px;
+    border: 1px solid #dedbd5;
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .service-card__header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+  }
+
+  .service-number {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .service-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #888;
+  }
+
+  .service-card h3 {
+    margin: 0 0 12px;
+    font-size: 22px;
+  }
+
+  .service-card p {
+    margin: 0;
+    line-height: 1.6;
+    color: #666;
+  }
+</style>
